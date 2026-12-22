@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#05070D">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="24dp"
+    android:orientation="vertical">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <View
+            android:layout_width="10dp"
+            android:layout_height="26dp"
+            android:background="#2563EB" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="SherLED"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#F8FAFC" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Customize your Quest headset LED"
+        android:textColor="#64748B"
+        android:textSize="14sp" />
+
+    <!-- Root status -->
+    <TextView
+        android:id="@+id/rootStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:padding="14dp"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:background="@drawable/card_bg"
+        android:text="Checking root status..." />
+
+    <Button
+        android:id="@+id/btnOpenManager"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="10dp"
+        android:backgroundTint="#111C2E"
+        android:textColor="#93C5FD"
+        android:textSize="13sp"
+        android:visibility="gone"
+        android:text="ROOT MANAGER" />
+
+    <Button
+        android:id="@+id/btnRecheck"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="10dp"
+        android:backgroundTint="#111C2E"
+        android:textColor="#93C5FD"
+        android:textSize="13sp"
+        android:text="RECHECK ROOT" />
+
+    <!-- LED preview -->
+    <View
+        android:id="@+id/ledPreview"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="24dp"
+        android:background="#3B82F6" />
+
+    <TextView
+        android:id="@+id/colorHex"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="#3B82F6"
+        android:textColor="#F8FAFC"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:fontFamily="monospace" />
+
+    <!-- RGB sliders -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="52dp"
+            android:layout_height="wrap_content"
+            android:text="RED"
+            android:textColor="#F87171"
+            android:textStyle="bold"
+            android:textSize="13sp" />
+
+        <SeekBar
+            android:id="@+id/redSeek"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:max="255"
+            android:progressTint="#F87171"
+            android:progressBackgroundTint="#162136" />
+
+        <TextView
+            android:id="@+id/redVal"
+            android:layout_width="40dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:text="59"
+            android:textColor="#F8FAFC"
+            android:fontFamily="monospace" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="52dp"
+            android:layout_height="wrap_content"
+            android:text="GREEN"
+            android:textColor="#4ADE80"
+            android:textStyle="bold"
+            android:textSize="13sp" />
+
+        <SeekBar
+            android:id="@+id/greenSeek"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:max="255"
+            android:progressTint="#4ADE80"
+            android:progressBackgroundTint="#162136" />
+
+        <TextView
+            android:id="@+id/greenVal"
+            android:layout_width="40dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:text="130"
+            android:textColor="#F8FAFC"
+            android:fontFamily="monospace" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="52dp"
+            android:layout_height="wrap_content"
+            android:text="BLUE"
+            android:textColor="#60A5FA"
+            android:textStyle="bold"
+            android:textSize="13sp" />
+
+        <SeekBar
+            android:id="@+id/blueSeek"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:max="255"
+            android:progressTint="#60A5FA"
+            android:progressBackgroundTint="#162136" />
+
+        <TextView
+            android:id="@+id/blueVal"
+            android:layout_width="40dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:text="246"
+            android:textColor="#F8FAFC"
+            android:fontFamily="monospace" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnApply"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="18dp"
+        android:backgroundTint="#2563EB"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:textSize="15sp"
+        android:text="APPLY COLOR" />
+
+    <!-- Presets -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="PRESETS"
+        android:textColor="#64748B"
+        android:textStyle="bold"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/presetOff"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="44dp"
+            android:layout_marginEnd="4dp"
+            android:backgroundTint="#111C2E"
+            android:textColor="#F8FAFC"
+            android:textSize="12sp"
+            android:text="OFF" />
+
+        <Button
+            android:id="@+id/presetRed"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="44dp"
+            android:layout_marginEnd="4dp"
+            android:backgroundTint="#DC2626"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:text="RED" />
+
+        <Button
+            android:id="@+id/presetGreen"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="44dp"
+            android:layout_marginEnd="4dp"
+            android:backgroundTint="#16A34A"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:text="GREEN" />
+
+        <Button
+            android:id="@+id/presetBlue"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="44dp"
+            android:backgroundTint="#2563EB"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:text="BLUE" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/presetCyan"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="44dp"
+            android:layout_marginEnd="4dp"
+            android:backgroundTint="#0891B2"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:text="CYAN" />
+
+        <Button
+            android:id="@+id/presetPurple"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="44dp"
+            android:layout_marginEnd="4dp"
+            android:backgroundTint="#9333EA"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:text="PURPLE" />
+
+        <Button
+            android:id="@+id/presetOrange"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="44dp"
+            android:layout_marginEnd="4dp"
+            android:backgroundTint="#EA580C"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:text="ORANGE" />
+
+        <Button
+            android:id="@+id/presetWhite"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="44dp"
+            android:backgroundTint="#E2E8F0"
+            android:textColor="#0F172A"
+            android:textSize="12sp"
+            android:text="WHITE" />
+    </LinearLayout>
+
+    <!-- Rainbow toggle -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:padding="14dp"
+        android:background="@drawable/card_bg"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="Rainbow gradient"
+            android:textColor="#F8FAFC"
+            android:textStyle="bold"
+            android:textSize="15sp" />
+
+        <Switch
+            android:id="@+id/rainbowSwitch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/statusLine"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:textColor="#94A3B8"
+        android:textSize="13sp"
+        android:text="" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Writes to /sys/class/leds/red,green,blue/brightness as root (Quest 3/3S). Reboot the headset to restore the stock LED behavior."
+        android:textColor="#64748B"
+        android:textSize="12sp" />
+
+</LinearLayout>
+</ScrollView>
